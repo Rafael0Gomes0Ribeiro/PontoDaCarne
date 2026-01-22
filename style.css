@@ -1,0 +1,197 @@
+/* Importação de fonte moderna e limpa */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #d90429;      /* Vermelho vibrante para carne */
+    --secondary: #2b2d42;    /* Azul marinho profundo para contraste */
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #1a1a1a;
+    --text-light: #666;
+    --radius: 12px;
+    --shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 40px 0;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+header p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: var(--shadow);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--secondary);
+}
+
+.instruction {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 20px;
+}
+
+/* Upload e Imagem - CORREÇÃO DA IMAGEM PEQUENA */
+.custom-file-upload {
+    display: block;
+    background: var(--primary);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    margin: 10px 0;
+}
+
+.custom-file-upload:hover {
+    background: #b3001e;
+    transform: translateY(-2px);
+}
+
+input[type="file"] {
+    display: none;
+}
+
+#previewContainer {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+#originalPreview {
+    width: 100%; /* Força a imagem a preencher o card */
+    max-width: 100%;
+    height: auto; /* Mantém a proporção real da foto */
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Ações e Botões */
+#actionArea {
+    margin-top: 20px;
+}
+
+#statusText {
+    color: #2b9348;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 18px;
+    background: var(--secondary);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-secondary {
+    background: #eee;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Estilo do Resultado */
+#meatResult {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 15px 0;
+    letter-spacing: -1px;
+}
+
+.color-compare {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.color-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.color-sample {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    border: 3px solid #eee;
+}
+
+/* Utilitários */
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    padding: 20px 0;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    header h1 { font-size: 1.6rem; }
+    .card { padding: 15px; }
+}

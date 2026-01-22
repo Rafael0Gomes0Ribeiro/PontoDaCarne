@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeatPoint AI - Detector de Ponto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1><i class="fa-solid fa-fire-burner"></i> MeatPoint AI</h1>
+            <p>Análise de Ponto via Visão Computacional</p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="upload-section">
+            <div class="card">
+                <h2>1. Analisar Corte</h2>
+                <p class="instruction">Tire uma foto focada no <strong>centro</strong> (miolo) da carne.</p>
+                
+                <label for="imageInput" class="custom-file-upload">
+                    <i class="fa-solid fa-camera"></i> Escolher Foto / Tirar Foto
+                </label>
+                <input type="file" id="imageInput" accept="image/*">
+                
+                <div id="previewContainer" class="hidden">
+                    <img id="originalPreview" alt="Sua carne" />
+                    
+                    <canvas id="mathCanvas" style="display: none;"></canvas>
+                    
+                    <div id="actionArea">
+                        <p id="statusText"><i class="fa-solid fa-check-circle"></i> Imagem carregada com sucesso!</p>
+                        <button id="analyzeBtn" class="btn-primary">VERIFICAR PONTO</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultSection" class="hidden">
+            <div class="card result-card">
+                <h2>Resultado da IA:</h2>
+                
+                <h1 id="meatResult">---</h1>
+                
+                <div class="comparison-box">
+                    <p>Comparação de Assinatura de Cor</p>
+                    <div class="color-compare">
+                        <div class="color-wrapper">
+                            <div id="detectedColor" class="color-sample"></div>
+                            <span>Sua Carne</span>
+                        </div>
+                        <div class="color-wrapper">
+                            <div id="referenceColor" class="color-sample"></div>
+                            <span>Padrão IA</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="window.location.reload()" class="btn-secondary">Nova Análise</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MeatPoint AI - Algoritmo de Matrizes RGB</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
